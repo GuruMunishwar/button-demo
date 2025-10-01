@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Component - Design System</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    
+    <style>
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+        .tab-active {
+            color: rgb(16 185 129);
+            border-bottom: 2px solid rgb(16 185 129);
+        }
+        .dark .tab-active {
+            color: rgb(52 211 153);
+            border-bottom-color: rgb(52 211 153);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
+    
+    <!-- Header -->
+    <header class="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 sticky top-0 z-50 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Button Component</h1>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Comprehensive button examples and documentation</p>
+                </div>
+                <div class="flex gap-3 items-center">
+                    <button id="darkModeToggle" class="p-2.5 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors" aria-label="Toggle dark mode">
+                        <svg id="sunIcon" class="w-5 h-5 text-gray-700 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <svg id="moonIcon" class="w-5 h-5 text-gray-700 dark:text-gray-300 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-12">
+
+        <!-- 1. Button Hierarchy -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Button Hierarchy</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Five button styles for different levels of emphasis and interaction patterns.</p>
+            
+            <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden transition-colors duration-200">
+                <div class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 flex gap-4 px-6">
+                    <button onclick="switchTab('hierarchy', 'preview')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 tab-active" data-section="hierarchy" data-type="preview">Preview</button>
+                    <button onclick="switchTab('hierarchy', 'code')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200" data-section="hierarchy" data-type="code">Code</button>
+                </div>
+                <div class="p-8">
+                    <div id="hierarchy-preview" class="tab-content">
+                        <div class="flex flex-wrap gap-4">
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 bg-emerald-600 text-white hover:bg-emerald-700 rounded-xl dark:bg-emerald-500 dark:hover:bg-emerald-600">Primary</button>
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 bg-transparent border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 rounded-xl dark:border-emerald-400 dark:text-emerald-400 dark:hover:bg-emerald-950">Secondary</button>
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 bg-transparent text-emerald-600 hover:bg-emerald-50 rounded-xl dark:text-emerald-400 dark:hover:bg-emerald-950">Tertiary</button>
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300">Link Color</button>
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100">Link Gray</button>
+                        </div>
+                    </div>
+                    <div id="hierarchy-code" class="tab-content hidden">
+                        <div class="relative">
+                            <button onclick="copyCode(this, `<button class=&quot;bg-emerald-600 text-white px-4 py-2 rounded-xl&quot;>Primary</button>\n<button class=&quot;border-2 border-emerald-600 text-emerald-600 px-4 py-2 rounded-xl&quot;>Secondary</button>\n<button class=&quot;text-emerald-600 px-4 py-2 rounded-xl&quot;>Tertiary</button>\n<button class=&quot;text-emerald-600 px-4 py-2&quot;>Link Color</button>\n<button class=&quot;text-gray-600 px-4 py-2&quot;>Link Gray</button>`)" class="absolute right-3 top-3 p-2 bg-gray-800 hover:bg-gray-700 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg border border-gray-700">
+                                <svg class="copy-icon w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <svg class="check-icon hidden w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </button>
+                            <pre class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-xl overflow-x-auto border border-gray-800"><code class="text-sm font-mono">&lt;button class="bg-emerald-600 text-white px-4 py-2 rounded-xl"&gt;Primary&lt;/button&gt;
+&lt;button class="border-2 border-emerald-600 text-emerald-600 px-4 py-2 rounded-xl"&gt;Secondary&lt;/button&gt;
+&lt;button class="text-emerald-600 px-4 py-2 rounded-xl"&gt;Tertiary&lt;/button&gt;
+&lt;button class="text-emerald-600 px-4 py-2"&gt;Link Color&lt;/button&gt;
+&lt;button class="text-gray-600 px-4 py-2"&gt;Link Gray&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Button Sizes -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Sizes</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Six button sizes from extra small to 2XL.</p>
+            
+            <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden transition-colors duration-200">
+                <div class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 flex gap-4 px-6">
+                    <button onclick="switchTab('sizes', 'preview')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 tab-active" data-section="sizes" data-type="preview">Preview</button>
+                    <button onclick="switchTab('sizes', 'code')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200" data-section="sizes" data-type="code">Code</button>
+                </div>
+                <div class="p-8">
+                    <div id="sizes-preview" class="tab-content">
+                        <div class="flex flex-wrap gap-4 items-center">
+                            <button class="inline-flex items-center justify-center px-2 py-1 text-xs gap-1 font-medium bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg">XS</button>
+                            <button class="inline-flex items-center justify-center px-3 py-1.5 text-sm gap-1.5 font-medium bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg">SM</button>
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg">MD</button>
+                            <button class="inline-flex items-center justify-center px-5 py-2.5 text-base gap-2 font-medium bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg">LG</button>
+                            <button class="inline-flex items-center justify-center px-6 py-3 text-lg gap-2 font-medium bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg">XL</button>
+                            <button class="inline-flex items-center justify-center px-7 py-4 text-xl gap-3 font-medium bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg">2XL</button>
+                        </div>
+                    </div>
+                    <div id="sizes-code" class="tab-content hidden">
+                        <div class="relative">
+                            <button onclick="copyCode(this, `<button class=&quot;px-2 py-1 text-xs bg-emerald-600 text-white rounded-lg&quot;>XS</button>\n<button class=&quot;px-3 py-1.5 text-sm bg-emerald-600 text-white rounded-lg&quot;>SM</button>\n<button class=&quot;px-4 py-2 text-base bg-emerald-600 text-white rounded-lg&quot;>MD</button>\n<button class=&quot;px-5 py-2.5 text-base bg-emerald-600 text-white rounded-lg&quot;>LG</button>\n<button class=&quot;px-6 py-3 text-lg bg-emerald-600 text-white rounded-lg&quot;>XL</button>\n<button class=&quot;px-7 py-4 text-xl bg-emerald-600 text-white rounded-lg&quot;>2XL</button>`)" class="absolute right-3 top-3 p-2 bg-gray-800 hover:bg-gray-700 rounded-lg border border-gray-700">
+                                <svg class="copy-icon w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <svg class="check-icon hidden w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </button>
+                            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto border border-gray-800"><code class="text-sm font-mono">&lt;button class="px-2 py-1 text-xs bg-emerald-600 text-white rounded-lg"&gt;XS&lt;/button&gt;
+&lt;button class="px-3 py-1.5 text-sm bg-emerald-600 text-white rounded-lg"&gt;SM&lt;/button&gt;
+&lt;button class="px-4 py-2 text-base bg-emerald-600 text-white rounded-lg"&gt;MD&lt;/button&gt;
+&lt;button class="px-5 py-2.5 text-base bg-emerald-600 text-white rounded-lg"&gt;LG&lt;/button&gt;
+&lt;button class="px-6 py-3 text-lg bg-emerald-600 text-white rounded-lg"&gt;XL&lt;/button&gt;
+&lt;button class="px-7 py-4 text-xl bg-emerald-600 text-white rounded-lg"&gt;2XL&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. With Icons - Leading -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">With Leading Icon</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Buttons with icons before the text.</p>
+            
+            <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+                <div class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 flex gap-4 px-6">
+                    <button onclick="switchTab('leading', 'preview')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 tab-active" data-section="leading" data-type="preview">Preview</button>
+                    <button onclick="switchTab('leading', 'code')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200" data-section="leading" data-type="code">Code</button>
+                </div>
+                <div class="p-8">
+                    <div id="leading-preview" class="tab-content">
+                        <div class="flex flex-wrap gap-4">
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                Add Item
+                            </button>
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-400 dark:text-emerald-400 dark:hover:bg-emerald-950 rounded-lg">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                Download
+                            </button>
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium text-emerald-600 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950 rounded-lg">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                                Back
+                            </button>
+                        </div>
+                    </div>
+                    <div id="leading-code" class="tab-content hidden">
+                        <div class="relative">
+                            <button onclick="copyCode(this, `<button class=&quot;flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg&quot;>\n  <svg class=&quot;w-5 h-5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;>\n    <path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M12 4v16m8-8H4&quot;></path>\n  </svg>\n  Add Item\n</button>`)" class="absolute right-3 top-3 p-2 bg-gray-800 hover:bg-gray-700 rounded-lg border border-gray-700">
+                                <svg class="copy-icon w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <svg class="check-icon hidden w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </button>
+                            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto border border-gray-800"><code class="text-sm font-mono">&lt;button class="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg"&gt;
+  &lt;svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;
+    &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"&gt;&lt;/path&gt;
+  &lt;/svg&gt;
+  Add Item
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. With Icons - Trailing -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">With Trailing Icon</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Buttons with icons after the text.</p>
+            
+            <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+                <div class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 flex gap-4 px-6">
+                    <button onclick="switchTab('trailing', 'preview')" class="tab-btn py-3 font-medium tab-active" data-section="trailing" data-type="preview">Preview</button>
+                    <button onclick="switchTab('trailing', 'code')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400" data-section="trailing" data-type="code">Code</button>
+                </div>
+                <div class="p-8">
+                    <div id="trailing-preview" class="tab-content">
+                        <div class="flex flex-wrap gap-4">
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg">
+                                Continue
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </button>
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-400 dark:text-emerald-400 dark:hover:bg-emerald-950 rounded-lg">
+                                External Link
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="trailing-code" class="tab-content hidden">
+                        <div class="relative">
+                            <button onclick="copyCode(this, `<button class=&quot;flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg&quot;>\n  Continue\n  <svg class=&quot;w-5 h-5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;>\n    <path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M9 5l7 7-7 7&quot;></path>\n  </svg>\n</button>`)" class="absolute right-3 top-3 p-2 bg-gray-800 hover:bg-gray-700 rounded-lg border border-gray-700">
+                                <svg class="copy-icon w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <svg class="check-icon hidden w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </button>
+                            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto border border-gray-800"><code class="text-sm font-mono">&lt;button class="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg"&gt;
+  Continue
+  &lt;svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;
+    &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"&gt;&lt;/path&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Icon Only -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Icon Only</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Compact icon-only buttons for tight spaces.</p>
+            
+            <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+                <div class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 flex gap-4 px-6">
+                    <button onclick="switchTab('icononly', 'preview')" class="tab-btn py-3 font-medium tab-active" data-section="icononly" data-type="preview">Preview</button>
+                    <button onclick="switchTab('icononly', 'code')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400" data-section="icononly" data-type="code">Code</button>
+                </div>
+                <div class="p-8">
+                    <div id="icononly-preview" class="tab-content">
+                        <div class="flex flex-wrap gap-4">
+                            <button class="inline-flex items-center justify-center w-10 h-10 bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg" aria-label="Add">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </button>
+                            <button class="inline-flex items-center justify-center w-10 h-10 border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-400 dark:text-emerald-400 dark:hover:bg-emerald-950 rounded-lg" aria-label="Edit">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                            </button>
+                            <button class="inline-flex items-center justify-center w-10 h-10 text-emerald-600 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950 rounded-lg" aria-label="Delete">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="icononly-code" class="tab-content hidden">
+                        <div class="relative">
+                            <button onclick="copyCode(this, `<button class=&quot;w-10 h-10 flex items-center justify-center bg-emerald-600 text-white rounded-lg&quot; aria-label=&quot;Add&quot;>\n  <svg class=&quot;w-5 h-5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;>\n    <path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M12 4v16m8-8H4&quot;></path>\n  </svg>\n</button>`)" class="absolute right-3 top-3 p-2 bg-gray-800 hover:bg-gray-700 rounded-lg border border-gray-700">
+                                <svg class="copy-icon w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <svg class="check-icon hidden w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </button>
+                            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto border border-gray-800"><code class="text-sm font-mono">&lt;button class="w-10 h-10 flex items-center justify-center bg-emerald-600 text-white rounded-lg" aria-label="Add"&gt;
+  &lt;svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;
+    &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"&gt;&lt;/path&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Loading State -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Loading State</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Show loading feedback during async operations.</p>
+            
+            <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+                <div class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 flex gap-4 px-6">
+                    <button onclick="switchTab('loading', 'preview')" class="tab-btn py-3 font-medium tab-active" data-section="loading" data-type="preview">Preview</button>
+                    <button onclick="switchTab('loading', 'code')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400" data-section="loading" data-type="code">Code</button>
+                </div>
+                <div class="p-8">
+                    <div id="loading-preview" class="tab-content">
+                        <div class="flex flex-wrap gap-4">
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium bg-emerald-600 text-white rounded-lg cursor-wait">
+                                <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                Loading...
+                            </button>
+                            <button id="loadingDemo" onclick="simulateLoading()" class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg">
+                                Click to Test
+                            </button>
+                        </div>
+                    </div>
+                    <div id="loading-code" class="tab-content hidden">
+                        <div class="relative">
+                            <button onclick="copyCode(this, `<button class=&quot;flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg&quot; disabled>\n  <svg class=&quot;animate-spin w-5 h-5&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot;>\n    <circle class=&quot;opacity-25&quot; cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;4&quot;></circle>\n    <path class=&quot;opacity-75&quot; fill=&quot;currentColor&quot; d=&quot;M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z&quot;></path>\n  </svg>\n  Loading...\n</button>`)" class="absolute right-3 top-3 p-2 bg-gray-800 hover:bg-gray-700 rounded-lg border border-gray-700">
+                                <svg class="copy-icon w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <svg class="check-icon hidden w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </button>
+                            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto border border-gray-800"><code class="text-sm font-mono">&lt;button class="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg" disabled&gt;
+  &lt;svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24"&gt;
+    &lt;circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"&gt;&lt;/circle&gt;
+    &lt;path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"&gt;&lt;/path&gt;
+  &lt;/svg&gt;
+  Loading...
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Disabled State -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Disabled State</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Buttons that cannot be interacted with.</p>
+            
+            <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+                <div class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 flex gap-4 px-6">
+                    <button onclick="switchTab('disabled', 'preview')" class="tab-btn py-3 font-medium tab-active" data-section="disabled" data-type="preview">Preview</button>
+                    <button onclick="switchTab('disabled', 'code')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400" data-section="disabled" data-type="code">Code</button>
+                </div>
+                <div class="p-8">
+                    <div id="disabled-preview" class="tab-content">
+                        <div class="flex flex-wrap gap-4">
+                            <button disabled class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium bg-gray-300 text-gray-500 rounded-lg cursor-not-allowed dark:bg-gray-700 dark:text-gray-500">
+                                Primary Disabled
+                            </button>
+                            <button disabled class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium border-2 border-gray-300 text-gray-400 rounded-lg cursor-not-allowed dark:border-gray-700 dark:text-gray-600">
+                                Secondary Disabled
+                            </button>
+                            <button disabled class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium text-gray-400 rounded-lg cursor-not-allowed dark:text-gray-600">
+                                Tertiary Disabled
+                            </button>
+                        </div>
+                    </div>
+                    <div id="disabled-code" class="tab-content hidden">
+                        <div class="relative">
+                            <button onclick="copyCode(this, `<button disabled class=&quot;px-4 py-2 bg-gray-300 text-gray-500 rounded-lg cursor-not-allowed&quot;>Primary Disabled</button>\n<button disabled class=&quot;px-4 py-2 border-2 border-gray-300 text-gray-400 rounded-lg cursor-not-allowed&quot;>Secondary Disabled</button>\n<button disabled class=&quot;px-4 py-2 text-gray-400 rounded-lg cursor-not-allowed&quot;>Tertiary Disabled</button>`)" class="absolute right-3 top-3 p-2 bg-gray-800 hover:bg-gray-700 rounded-lg border border-gray-700">
+                                <svg class="copy-icon w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <svg class="check-icon hidden w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </button>
+                            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto border border-gray-800"><code class="text-sm font-mono">&lt;button disabled class="px-4 py-2 bg-gray-300 text-gray-500 rounded-lg cursor-not-allowed"&gt;Primary Disabled&lt;/button&gt;
+&lt;button disabled class="px-4 py-2 border-2 border-gray-300 text-gray-400 rounded-lg cursor-not-allowed"&gt;Secondary Disabled&lt;/button&gt;
+&lt;button disabled class="px-4 py-2 text-gray-400 rounded-lg cursor-not-allowed"&gt;Tertiary Disabled&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Destructive -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Destructive Actions</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Use for dangerous or irreversible actions like deleting data.</p>
+            
+            <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+                <div class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 flex gap-4 px-6">
+                    <button onclick="switchTab('destructive', 'preview')" class="tab-btn py-3 font-medium tab-active" data-section="destructive" data-type="preview">Preview</button>
+                    <button onclick="switchTab('destructive', 'code')" class="tab-btn py-3 font-medium text-gray-600 dark:text-gray-400" data-section="destructive" data-type="code">Code</button>
+                </div>
+                <div class="p-8">
+                    <div id="destructive-preview" class="tab-content">
+                        <div class="flex flex-wrap gap-4">
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium bg-red-600 text-white hover:bg-red-700 rounded-lg">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                Primary Destructive
+                            </button>
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium border-2 border-red-600 text-red-600 hover:bg-red-50 dark:border-red-400 dark:text-red-400 dark:hover:bg-red-950 rounded-lg">
+                                Secondary Destructive
+                            </button>
+                            <button class="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950 rounded-lg">
+                                Tertiary Destructive
+                            </button>
+                        </div>
+                    </div>
+                    <div id="destructive-code" class="tab-content hidden">
+                        <div class="relative">
+                            <button onclick="copyCode(this, `<button class=&quot;flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg&quot;>\n  <svg class=&quot;w-5 h-5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;>\n    <path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16&quot;></path>\n  </svg>\n  Primary Destructive\n</button>\n<button class=&quot;px-4 py-2 border-2 border-red-600 text-red-600 rounded-lg&quot;>Secondary Destructive</button>\n<button class=&quot;px-4 py-2 text-red-600 rounded-lg&quot;>Tertiary Destructive</button>`)" class="absolute right-3 top-3 p-2 bg-gray-800 hover:bg-gray-700 rounded-lg border border-gray-700">
+                                <svg class="copy-icon w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <svg class="check-icon hidden w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </button>
+                            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto border border-gray-800"><code class="text-sm font-mono">&lt;button class="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg"&gt;
+  &lt;svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;
+    &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"&gt;&lt;/path&gt;
+  &lt;/svg&gt;
+  Primary Destructive
+&lt;/button&gt;
+&lt;button class="px-4 py-2 border-2 border-red-600 text-red-600 rounded-lg"&gt;Secondary Destructive&lt;/button&gt;
+&lt;button class="px-4 py-2 text-red-600 rounded-lg"&gt;Tertiary Destructive&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 mt-16 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <p class="text-center text-gray-600 dark:text-gray-400 text-sm">
+                Enterprise Button Design System v1.0.0 • Comprehensive Component Library
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const htmlElement = document.documentElement;
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        function updateDarkModeIcons() {
+            if (htmlElement.classList.contains('dark')) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            localStorage.setItem('darkMode', htmlElement.classList.contains('dark'));
+            updateDarkModeIcons();
+        });
+
+        // Load dark mode preference on page load
+        if (localStorage.getItem('darkMode') === 'true') {
+            htmlElement.classList.add('dark');
+        }
+        updateDarkModeIcons();
+
+        // Tab switching
+        function switchTab(section, type) {
+            document.getElementById(`${section}-preview`).classList.add('hidden');
+            document.getElementById(`${section}-code`).classList.add('hidden');
+            document.getElementById(`${section}-${type}`).classList.remove('hidden');
+            
+            const buttons = document.querySelectorAll(`[data-section="${section}"]`);
+            buttons.forEach(btn => {
+                if (btn.dataset.type === type) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-gray-600', 'dark:text-gray-400');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-gray-600', 'dark:text-gray-400');
+                }
+            });
+        }
+
+        // Copy code functionality
+        function copyCode(button, text) {
+            navigator.clipboard.writeText(text);
+            const copyIcon = button.querySelector('.copy-icon');
+            const checkIcon = button.querySelector('.check-icon');
+            
+            copyIcon.classList.add('hidden');
+            checkIcon.classList.remove('hidden');
+            
+            setTimeout(() => {
+                copyIcon.classList.remove('hidden');
+                checkIcon.classList.add('hidden');
+            }, 2000);
+        }
+
+        // Loading simulation
+        function simulateLoading() {
+            const btn = document.getElementById('loadingDemo');
+            btn.disabled = true;
+            btn.innerHTML = `
+                <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Processing...
+            `;
+            
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = 'Click to Test';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
